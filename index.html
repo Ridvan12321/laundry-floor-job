@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Laundry room floor job</title>
+<meta name="description" content="Vinyl floor fix / replacement in laundry room">
+<style>
+  :root { --bg:#f4f6f8; --card:#fff; --ink:#1c2430; --muted:#5b6675; --accent:#1f6feb; --accent-dark:#1859c0; --line:#e3e8ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+         background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .card { width:100%; max-width:440px; background:var(--card); border:1px solid var(--line); border-radius:16px;
+          padding:28px 24px; box-shadow:0 4px 20px rgba(20,30,50,.06); text-align:center; }
+  .label { font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+  .job { font-size:20px; font-weight:650; margin:0 0 22px; }
+  h1 { font-size:22px; line-height:1.3; margin:0 0 20px; }
+  .buttons { display:flex; gap:12px; }
+  button, .btn { flex:1; font:inherit; font-size:17px; font-weight:600; padding:14px; border-radius:10px; cursor:pointer;
+                 border:1px solid var(--line); background:#fff; color:var(--ink); text-decoration:none; display:inline-block; }
+  button.yes { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.yes:hover { background:var(--accent-dark); }
+  button.no:hover { background:#f0f2f5; }
+  .hidden { display:none; }
+  .contact { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); }
+  .contact p { margin:0 0 6px; color:var(--muted); }
+  .name { font-size:20px; font-weight:650; margin:0 0 4px; }
+  .num { font-size:26px; font-weight:700; letter-spacing:.02em; margin:0 0 16px; }
+  .actions { display:flex; gap:10px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.primary:hover { background:var(--accent-dark); }
+  #no-msg { color:var(--muted); font-size:17px; margin:0; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="label">Your job</p>
+    <p class="job">Vinyl floor fix / replacement in laundry room</p>
+
+    <section id="ask">
+      <h1>Are you still wanting this job done?</h1>
+      <div class="buttons">
+        <button class="yes" id="yes" type="button">Yes</button>
+        <button class="no" id="no" type="button">No</button>
+      </div>
+    </section>
+
+    <p id="no-msg" class="hidden">No worries, thanks anyway. Have a great day.</p>
+
+    <section id="contact" class="contact hidden" aria-live="polite">
+      <p>Great! Message me on:</p>
+      <div class="name" id="who"></div>
+      <div class="num" id="num"></div>
+      <div class="actions">
+        <a class="btn primary" id="sms" href="#">Message</a>
+        <a class="btn" id="call" href="#">Call</a>
+      </div>
+    </section>
+  </main>
+
+<script>
+  // Contact details are assembled only when "Yes" is tapped,
+  // so they are not in the page text, source or link preview.
+  (function () {
+    var a = ['04', '92', '99', '63', '25'];
+    var n = ['Ridvan', 'Yilmaz'];
+
+    function show() {
+      var raw = a.join('');
+      var pretty = raw.slice(0, 4) + ' ' + raw.slice(4, 7) + ' ' + raw.slice(7);
+      document.getElementById('who').textContent = n.join(' ');
+      document.getElementById('num').textContent = pretty;
+      document.getElementById('sms').href = 'sms:' + raw;
+      document.getElementById('call').href = 'tel:' + raw;
+      document.getElementById('ask').classList.add('hidden');
+      document.getElementById('contact').classList.remove('hidden');
+    }
+
+    document.getElementById('yes').addEventListener('click', show);
+    document.getElementById('no').addEventListener('click', function () {
+      document.getElementById('ask').classList.add('hidden');
+      document.getElementById('no-msg').classList.remove('hidden');
+    });
+  })();
+</script>
+</body>
+</html>
